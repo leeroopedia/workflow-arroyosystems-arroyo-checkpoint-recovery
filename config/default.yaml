@@ -1,0 +1,33 @@
+# Default pipeline configuration for checkpoint recovery demonstration.
+#
+# These settings mirror Arroyo's pipeline configuration options.
+# See: crates/arroyo-rpc/src/config.rs
+
+pipeline:
+  job_id: "demo-pipeline-001"
+  # Interval between checkpoints in seconds.
+  # In Arroyo, this is configurable per-pipeline (default ~10s).
+  checkpoint_interval: 5.0
+  # Root path for checkpoint storage.
+  # In production Arroyo, this would be s3://, gs://, or az:// URLs.
+  storage_path: "/tmp/arroyo_checkpoint_demo"
+
+fault_tolerance:
+  # Seconds without a heartbeat before a worker is considered failed.
+  heartbeat_timeout: 30.0
+  # Maximum number of recovery attempts before marking the job as failed.
+  max_recovery_retries: 3
+
+simulation:
+  # Number of processing batches to execute.
+  num_batches: 20
+  # Records generated per batch by the source.
+  records_per_batch: 5
+  # Batch number at which to simulate a worker failure (null to disable).
+  simulate_failure_at: 12
+  # Window size for the aggregation operator (seconds).
+  window_size: 10.0
+  # Whether to enable the two-phase commit file sink.
+  enable_file_sink: true
+  # Output directory for the file sink.
+  file_sink_output_dir: "/tmp/arroyo_checkpoint_demo/output"
